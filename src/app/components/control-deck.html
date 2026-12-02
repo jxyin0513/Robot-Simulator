@@ -1,0 +1,25 @@
+<section class="rounded-xl border border-slate-700 bg-slate-900/90 p-5 shadow-xl shadow-black/10">
+  <div class="flex items-center justify-between">
+    <div><p class="eyebrow">COMMAND DECK</p><h2 class="text-base font-semibold">Controls</h2></div>
+    <span class="rounded border border-lime-900 px-2 py-1 font-mono text-[9px] tracking-widest text-lime-200">READY</span>
+  </div>
+  <div class="mt-5 rounded-lg border border-slate-800 bg-slate-950/70 p-4">
+    <div class="flex items-center gap-2"><span class="font-mono text-[10px] text-lime-300">01</span><strong class="text-xs">Place the robot</strong></div>
+    <p class="mb-3 mt-2 text-[10px] text-slate-400">Enter a coordinate and choose its starting direction.</p>
+    <form class="grid grid-cols-[54px_54px_minmax(92px,1fr)_auto] items-end gap-2 max-[420px]:grid-cols-2" (ngSubmit)="placeRobot()">
+      <label class="font-mono text-[8px] tracking-widest text-slate-400">X<input class="field-input" type="number" min="0" max="4" name="x" [(ngModel)]="x" /></label>
+      <label class="font-mono text-[8px] tracking-widest text-slate-400">Y<input class="field-input" type="number" min="0" max="4" name="y" [(ngModel)]="y" /></label>
+      <label class="font-mono text-[8px] tracking-widest text-slate-400">FACING<select class="field-input text-[9px]" name="facing" [(ngModel)]="facing"><option>NORTH</option><option>EAST</option><option>SOUTH</option><option>WEST</option></select></label>
+      <button type="submit" class="h-8.5 rounded bg-lime-300 px-3 font-mono text-[9px] font-semibold tracking-wider text-slate-900 hover:bg-lime-200 max-[420px]:col-start-2">PLACE <span class="pl-1">↗</span></button>
+    </form>
+  </div>
+  <div class="mt-5">
+    <div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-mono text-[10px] text-lime-300">02</span><strong class="text-xs">Navigate</strong></div><span class="font-mono text-[9px] tracking-wider text-slate-500">{{ robot ? 'ACTIVE' : 'PLACE FIRST' }}</span></div>
+    <div class="mx-auto mt-3 grid w-4/5 grid-cols-3 gap-2 sm:w-3/4">
+      <button class="command-button" type="button" [disabled]="!robot" (click)="sendCommand('LEFT')" aria-label="Turn left">↶<span>LEFT</span></button>
+      <button class="command-button command-button-accent" type="button" [disabled]="!robot" (click)="sendCommand('MOVE')" aria-label="Move forward">↑<span>MOVE</span></button>
+      <button class="command-button" type="button" [disabled]="!robot" (click)="sendCommand('RIGHT')" aria-label="Turn right">↷<span>RIGHT</span></button>
+    </div>
+    <button class="mt-1 flex h-10 w-full items-center gap-2 rounded-md border border-lime-900 bg-lime-950/60 px-3 font-mono text-[9px] tracking-widest text-lime-200 transition hover:bg-lime-900/60 disabled:cursor-not-allowed disabled:opacity-40" type="button" [disabled]="!robot" (click)="sendCommand('REPORT')"><span class="text-sm">◉</span> REPORT POSITION <kbd class="ml-auto text-slate-500">↵</kbd></button>
+  </div>
+</section>

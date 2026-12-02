@@ -1,0 +1,8 @@
+<section class="rounded-xl border border-slate-700 bg-slate-900/90 p-5 shadow-xl shadow-black/10">
+  <div class="flex items-center justify-between gap-2"><div><p class="eyebrow">BATCH RUNNER</p><h2 class="text-base font-semibold">Command sequence</h2></div><span class="font-mono text-[9px] tracking-widest text-slate-500">ONE COMMAND PER LINE</span></div>
+  <textarea class="mt-4 h-22.75 w-full resize-y rounded-md border border-slate-700 bg-slate-950 p-3 font-mono text-[11px] leading-6 text-lime-100 outline-none placeholder:text-slate-600 focus:border-lime-600" [value]="commandsText" (input)="updateText($event)" placeholder="PLACE 0,0,NORTH&#10;MOVE&#10;RIGHT&#10;REPORT" aria-label="Commands, one per line"></textarea>
+  <div class="mt-3 flex items-center justify-between gap-2 max-[480px]:items-start max-[480px]:flex-col">
+    <span class="text-[9px] text-slate-400">Example: <button type="button" class="text-lime-200 underline underline-offset-2" (click)="loadExample(basicRoute)">basic route</button> · <button type="button" class="text-lime-200 underline underline-offset-2" (click)="loadExample(edgeRoute)">edge safety</button></span>
+    <button type="button" class="rounded bg-lime-300 px-3 py-2 font-mono text-[9px] font-semibold text-slate-900 hover:bg-lime-200" (click)="submit()">Run sequence <span class="pl-2">→</span></button>
+  </div>
+</section>

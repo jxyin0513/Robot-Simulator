@@ -1,0 +1,19 @@
+.grid-pattern {
+  background-color: #202a34;
+  background-image:
+    linear-gradient(135deg, #1b252e 25%, transparent 25%),
+    linear-gradient(225deg, #1b252e 25%, transparent 25%),
+    linear-gradient(45deg, #1b252e 25%, transparent 25%),
+    linear-gradient(315deg, #1b252e 25%, #202a34 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+}
+
+.robot-enter {
+  animation: robot-arrive 180ms ease-out;
+}
+
+@keyframes robot-arrive {
+  from { opacity: 0.5; transform: scale(0.72); }
+  to { opacity: 1; transform: scale(1); }
+}

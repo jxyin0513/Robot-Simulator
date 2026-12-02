@@ -1,0 +1,38 @@
+<main class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="mx-auto max-w-6xl px-4 pb-5 pt-6 sm:px-8">
+    <header class="flex items-center gap-3 border-b border-slate-800 pb-5">
+      <div class="grid h-10 w-10 -rotate-4 place-items-center rounded-xl bg-lime-300 font-display text-xl font-bold text-slate-900" aria-hidden="true">R</div>
+      <div>
+        <p class="eyebrow">SIMULATION LAB · 01</p>
+        <h1 class="font-display text-base font-semibold">Tabletop Robot</h1>
+      </div>
+      <button class="ml-auto rounded-lg border border-slate-700 px-3 py-2 text-[11px] text-slate-300 hover:border-lime-700 hover:text-lime-200" type="button" (click)="resetSimulation()">Reset</button>
+    </header>
+
+    <section class="flex flex-col justify-between gap-4 py-7 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow text-lime-300">5 × 5 GRID · NO FALLS ALLOWED</p>
+        <h2 class="font-display text-2xl font-semibold tracking-tight">Plan a safe route.</h2>
+        <p class="mt-2 text-xs text-slate-400">Place your robot anywhere on the tabletop, then guide it one move at a time.</p>
+      </div>
+      <div class="flex w-fit items-center gap-2 rounded-full border px-3 py-2 font-mono text-[10px]"
+           [class.border-lime-900]="robot" [class.text-lime-100]="robot"
+           [class.border-slate-700]="!robot" [class.text-slate-300]="!robot">
+        <span class="h-1.5 w-1.5 rounded-full" [class.bg-lime-300]="robot" [class.bg-slate-500]="!robot"></span>
+        {{ robot ? 'Robot on table' : 'Awaiting placement' }}
+      </div>
+    </section>
+
+    <div class="grid gap-4 lg:grid-cols-[1.08fr_.92fr]">
+      <app-tabletop [robot]="robot" />
+      <app-control-deck [robot]="robot" (command)="runCommands([$event])" />
+    </div>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <app-command-runner (commandsSubmitted)="runSequence($event)" />
+      <app-activity-log [notice]="notice" [history]="history" />
+    </div>
+    <footer class="pt-5 text-center font-mono text-[8px] tracking-[.12em] text-slate-600">
+      ROBOT SIMULATOR <span class="px-2 text-lime-400">·</span> TABLE BOUNDS 0–4 <span class="px-2 text-lime-400">·</span> SAFE MOVEMENT ENABLED
+    </footer>
+  </div>
+</main>

@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #64748b;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
